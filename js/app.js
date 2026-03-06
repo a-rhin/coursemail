@@ -452,13 +452,16 @@ async function startSending() {
       var resp = await fetch('/api/send', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+          body: JSON.stringify({
           to:          String(row[emailCol] || '').trim(),
           senderName:  document.getElementById('senderName').value,
           senderEmail: senderEmail,
           password:    appPassword,
           subject:     subject,
           body:        body,
+          attachments: attachedFiles.map(function (f) {
+            return { filename: f.filename, contentType: f.contentType, data: f.data };
+          }),
         }),
       });
       var data = await resp.json();
@@ -562,4 +565,130 @@ uploadZone.addEventListener('drop', function (e) {
   dt.items.add(file);
   inp.files = dt.files;
   handleFile({ target: inp });
+});
+
+/* ============================================================
+   ATTACHMENTS
+   ============================================================ */
+
+var attachedFiles = [];
+
+function handleAttachments(e) {
+  var files = Array.from(e.target.files);
+  addFiles(files);
+  e.target.value = '';
+}
+
+function addFiles(files) {
+  var ALLOWED = ['pdf','doc','docx','xls','xlsx','png','jpg','jpeg'];
+  var MAX_TOTAL = 10 * 1024 * 1024;
+
+  files.forEach(function (file) {
+    var ext = file.name.split('.').pop().toLowerCase();
+    if (!ALLOWED.includes(ext)) {
+      alert(file.name + ' is not a supported file type.');
+      return;
+    }
+    if (attachedFiles.find(function (f) { return f.filename === file.name; })) {
+      alert(file.name + ' is already attached.');
+      return;
+    }
+
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var dataUrl  = ev.target.result;
+      var base64   = dataUrl.split(',')[1];
+      var mimeType = dataUrl.split(';')[0].replace('data:', '');
+
+      attachedFiles.push({
+        filename:    file.name,
+        contentType: mimeType,
+        data:        base64,
+        size:        file.size,
+      });
+
+      var totalSize = attachedFiles.reduce(function (sum, f) { return sum + f.size; }, 0);
+      if (totalSize > MAX_TOTAL) {
+        attachedFiles.pop();
+        alert('Total attachment size exceeds 10MB. Please remove a file first.');
+        return;
+      }
+
+      renderAttachments();
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function removeAttachment(filename) {
+  attachedFiles = attachedFiles.filter(function (f) { return f.filename !== filename; });
+  renderAttachments();
+}
+
+function renderAttachments() {
+  var list    = document.getElementById('attList');
+  var counter = document.getElementById('attCount');
+
+  if (!attachedFiles.length) {
+    list.innerHTML      = '';
+    counter.textContent = 'None';
+    return;
+  }
+
+  counter.textContent = attachedFiles.length + ' file' + (attachedFiles.length !== 1 ? 's' : '');
+
+  list.innerHTML = attachedFiles.map(function (f) {
+    return '<div class="att-pill">' +
+      '<div class="att-pill-ico ' + getFileIcoClass(f.filename) + '">' + getFileLabel(f.filename) + '</div>' +
+      '<div class="att-pill-name">' + esc(f.filename) + '</div>' +
+      '<div class="att-pill-size">' + formatSize(f.size) + '</div>' +
+      '<div class="att-remove" onclick="removeAttachment(\'' + f.filename.replace(/'/g, "\\'") + '\')" title="Remove">' +
+        '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function getFileIcoClass(filename) {
+  var ext = filename.split('.').pop().toLowerCase();
+  if (ext === 'pdf')                     return 'att-ico-pdf';
+  if (ext === 'doc' || ext === 'docx')   return 'att-ico-word';
+  if (ext === 'xls' || ext === 'xlsx')   return 'att-ico-xl';
+  if (['png','jpg','jpeg'].includes(ext)) return 'att-ico-img';
+  return 'att-ico-file';
+}
+
+function getFileLabel(filename) {
+  var ext = filename.split('.').pop().toLowerCase();
+  if (ext === 'pdf')  return 'PDF';
+  if (ext === 'doc')  return 'DOC';
+  if (ext === 'docx') return 'DOCX';
+  if (ext === 'xls')  return 'XLS';
+  if (ext === 'xlsx') return 'XLSX';
+  if (ext === 'png')  return 'PNG';
+  if (ext === 'jpg' || ext === 'jpeg') return 'JPG';
+  return ext.toUpperCase();
+}
+
+function formatSize(bytes) {
+  if (bytes < 1024)         return bytes + ' B';
+  if (bytes < 1024 * 1024)  return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+}
+
+var attZone = document.getElementById('attZone');
+
+attZone.addEventListener('dragover', function (e) {
+  e.preventDefault();
+  attZone.classList.add('over');
+});
+
+attZone.addEventListener('dragleave', function () {
+  attZone.classList.remove('over');
+});
+
+attZone.addEventListener('drop', function (e) {
+  e.preventDefault();
+  attZone.classList.remove('over');
+  addFiles(Array.from(e.dataTransfer.files));
 });

@@ -850,3 +850,125 @@ textarea.fi {
   .sgrid   { grid-template-columns: 1fr; }
   .stab .tl { display: none; }
 }
+
+/* ============================================================
+   ATTACHMENTS
+   ============================================================ */
+.att-drop {
+  border: 1.5px dashed var(--bdr2);
+  border-radius: var(--r);
+  padding: 22px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  background: var(--s2);
+}
+
+.att-drop:hover,
+.att-drop.over {
+  border-color: var(--purple);
+  background: var(--pdim);
+}
+
+.att-drop input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+}
+
+.att-ico {
+  width: 38px;
+  height: 38px;
+  background: var(--s3);
+  border: 1px solid var(--bdr2);
+  border-radius: var(--rs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px;
+  color: var(--purple);
+}
+
+.att-t {
+  font-family: var(--fh);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.att-s {
+  font-size: 11.5px;
+  color: var(--t2);
+}
+
+.att-pill {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--s2);
+  border: 1px solid var(--bdr2);
+  border-radius: var(--rs);
+  padding: 8px 11px;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  animation: fadeUp 0.18s ease both;
+}
+
+.att-pill-ico {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 9px;
+  font-weight: 800;
+  font-family: var(--fh);
+  letter-spacing: 0.3px;
+}
+
+.att-ico-pdf  { background: rgba(255,92,106,0.15);  color: #ff5c6a; }
+.att-ico-word { background: rgba(78,255,168,0.12);  color: #4effa8; }
+.att-ico-xl   { background: rgba(139,124,248,0.15); color: #8b7cf8; }
+.att-ico-img  { background: rgba(245,166,35,0.15);  color: #f5a623; }
+.att-ico-file { background: var(--s3);              color: var(--t2); }
+
+.att-pill-name {
+  flex: 1;
+  color: var(--text);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.att-pill-size {
+  font-size: 11px;
+  color: var(--t3);
+  flex-shrink: 0;
+}
+
+.att-remove {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--s3);
+  border: 1px solid var(--bdr2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--t2);
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+
+.att-remove:hover {
+  background: var(--rdim);
+  border-color: var(--red);
+  color: var(--red);
+}
