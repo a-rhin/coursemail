@@ -1,0 +1,852 @@
+/* ============================================================
+   CourseMailer — Main Stylesheet
+   ============================================================ */
+
+/* ── Reset & Variables ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0a0b0f;
+  --s1: #111318;
+  --s2: #181b22;
+  --s3: #1e222c;
+  --bdr: #252932;
+  --bdr2: #2e3340;
+  --accent: #4effa8;
+  --adim: rgba(78, 255, 168, 0.1);
+  --purple: #8b7cf8;
+  --pdim: rgba(139, 124, 248, 0.1);
+  --amber: #f5a623;
+  --amdim: rgba(245, 166, 35, 0.1);
+  --red: #ff5c6a;
+  --rdim: rgba(255, 92, 106, 0.1);
+  --text: #e2e5ef;
+  --t2: #8b90a4;
+  --t3: #555b6e;
+  --fh: 'Syne', sans-serif;
+  --fb: 'Epilogue', sans-serif;
+  --r: 12px;
+  --rs: 8px;
+}
+
+/* ── Base ── */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--fb);
+  min-height: 100vh;
+  display: flex;
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+.sidebar {
+  width: 210px;
+  min-height: 100vh;
+  background: var(--s1);
+  border-right: 1px solid var(--bdr);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 10;
+}
+
+.sb-brand {
+  padding: 20px 16px 16px;
+  border-bottom: 1px solid var(--bdr);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sb-logo {
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, var(--accent), var(--purple));
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sb-name {
+  font-family: var(--fh);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: -0.3px;
+}
+
+.sb-nav {
+  padding: 12px 9px;
+  flex: 1;
+}
+
+.ns {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--t3);
+  padding: 0 9px;
+  margin: 14px 0 5px;
+}
+
+.ni {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 9px;
+  border-radius: var(--rs);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--t2);
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-bottom: 2px;
+  border: 1px solid transparent;
+}
+
+.ni:hover {
+  background: var(--s2);
+  color: var(--text);
+}
+
+.ni.active {
+  background: var(--adim);
+  color: var(--accent);
+  border-color: rgba(78, 255, 168, 0.15);
+}
+
+.sb-foot {
+  padding: 12px 9px;
+  border-top: 1px solid var(--bdr);
+}
+
+/* ============================================================
+   MAIN LAYOUT
+   ============================================================ */
+.main {
+  margin-left: 210px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ── Topbar ── */
+.topbar {
+  height: 52px;
+  border-bottom: 1px solid var(--bdr);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: var(--s1);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.tbl {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--t2);
+}
+
+.tbsep { color: var(--t3); }
+
+.tbpg {
+  color: var(--text);
+  font-weight: 600;
+  font-family: var(--fh);
+  font-size: 13px;
+}
+
+.tbr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.livepill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(78, 255, 168, 0.07);
+  border: 1px solid rgba(78, 255, 168, 0.2);
+  border-radius: 99px;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.ldot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: livePulse 2s infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(78, 255, 168, 0.5); }
+  50%       { box-shadow: 0 0 0 5px rgba(78, 255, 168, 0); }
+}
+
+.icobtn {
+  width: 31px;
+  height: 31px;
+  border-radius: var(--rs);
+  background: var(--s2);
+  border: 1px solid var(--bdr);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--t2);
+  transition: all 0.15s;
+}
+
+.icobtn:hover {
+  border-color: var(--bdr2);
+  color: var(--text);
+}
+
+/* ── Content area ── */
+.content {
+  padding: 24px;
+  flex: 1;
+}
+
+/* ============================================================
+   STEP TABS
+   ============================================================ */
+.stabs {
+  display: flex;
+  background: var(--s1);
+  border: 1px solid var(--bdr);
+  border-radius: var(--r);
+  padding: 4px;
+  gap: 3px;
+  margin-bottom: 20px;
+}
+
+.stab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: var(--rs);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--t2);
+  cursor: pointer;
+  transition: all 0.18s;
+  border: 1px solid transparent;
+}
+
+.stab:hover {
+  color: var(--text);
+  background: var(--s2);
+}
+
+.stab.active {
+  background: var(--s3);
+  color: var(--text);
+  border-color: var(--bdr2);
+}
+
+.stab.done { color: var(--accent); }
+
+.stab.done .tn {
+  background: var(--adim);
+  color: var(--accent);
+}
+
+.tn {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--s3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-family: var(--fh);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.stab.active .tn {
+  background: var(--accent);
+  color: #0a0b0f;
+}
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.card {
+  background: var(--s1);
+  border: 1px solid var(--bdr);
+  border-radius: var(--r);
+  padding: 20px;
+  margin-bottom: 14px;
+}
+
+.chd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.ci {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--rs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cib { background: var(--pdim);  color: var(--purple); }
+.cig { background: var(--adim);  color: var(--accent); }
+.cia { background: var(--amdim); color: var(--amber);  }
+.cir { background: var(--rdim);  color: var(--red);    }
+
+.ct {
+  font-family: var(--fh);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.1px;
+}
+
+.cs {
+  font-size: 11.5px;
+  color: var(--t2);
+  margin-top: 2px;
+}
+
+/* ============================================================
+   UPLOAD ZONE
+   ============================================================ */
+.uzn {
+  border: 1.5px dashed var(--bdr2);
+  border-radius: var(--r);
+  padding: 40px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  background: var(--s2);
+}
+
+.uzn:hover,
+.uzn.over {
+  border-color: var(--accent);
+  background: var(--adim);
+}
+
+.uzn input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+}
+
+.uzico {
+  width: 46px;
+  height: 46px;
+  background: var(--s3);
+  border: 1px solid var(--bdr2);
+  border-radius: var(--r);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  color: var(--t2);
+}
+
+.uzt {
+  font-family: var(--fh);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.uzs {
+  font-size: 12px;
+  color: var(--t2);
+}
+
+/* ============================================================
+   TABLE
+   ============================================================ */
+.tw {
+  overflow-x: auto;
+  border-radius: var(--rs);
+  border: 1px solid var(--bdr);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+thead { background: var(--s2); }
+
+th {
+  padding: 9px 13px;
+  text-align: left;
+  font-family: var(--fh);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--t3);
+  white-space: nowrap;
+}
+
+td {
+  padding: 9px 13px;
+  border-top: 1px solid var(--bdr);
+  color: var(--t2);
+}
+
+tr:hover td {
+  background: var(--s2);
+  color: var(--text);
+}
+
+.ec {
+  color: var(--accent);
+  font-size: 11.5px;
+}
+
+.bdg {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.bdg-g { background: var(--adim);  color: var(--accent); border: 1px solid rgba(78, 255, 168, 0.2); }
+.bdg-r { background: var(--rdim);  color: var(--red);    border: 1px solid rgba(255, 92, 106, 0.2); }
+.bdg-a { background: var(--amdim); color: var(--amber);  border: 1px solid rgba(245, 166, 35, 0.2); }
+
+/* ============================================================
+   FORM ELEMENTS
+   ============================================================ */
+.fg  { margin-bottom: 13px; }
+
+.fg2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin-bottom: 13px;
+}
+
+.fl {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--t3);
+  margin-bottom: 6px;
+}
+
+input.fi,
+textarea.fi,
+select.fi {
+  width: 100%;
+  background: var(--s2);
+  border: 1px solid var(--bdr2);
+  border-radius: var(--rs);
+  padding: 9px 12px;
+  color: var(--text);
+  font-family: var(--fb);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.18s, background 0.18s;
+}
+
+input.fi:focus,
+textarea.fi:focus,
+select.fi:focus {
+  border-color: var(--accent);
+  background: var(--s3);
+}
+
+textarea.fi {
+  min-height: 175px;
+  resize: vertical;
+  line-height: 1.65;
+}
+
+/* ── Info banners ── */
+.infobanner {
+  background: var(--pdim);
+  border: 1px solid rgba(139, 124, 248, 0.2);
+  border-radius: var(--rs);
+  padding: 11px 13px;
+  font-size: 12px;
+  color: #c4baff;
+  line-height: 1.6;
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.infobanner svg { flex-shrink: 0; margin-top: 2px; }
+
+/* ── Variable chips ── */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 13px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  background: var(--s3);
+  border: 1px solid var(--bdr2);
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-family: 'Courier New', monospace;
+  color: var(--accent);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+  background: var(--adim);
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: var(--rs);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--fb);
+  border: none;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.btnp {
+  background: var(--accent);
+  color: #0a0b0f;
+}
+
+.btnp:hover {
+  background: #3de898;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(78, 255, 168, 0.2);
+}
+
+.btng {
+  background: transparent;
+  color: var(--t2);
+  border: 1px solid var(--bdr2);
+}
+
+.btng:hover {
+  color: var(--text);
+  background: var(--s2);
+}
+
+.btnlg {
+  padding: 10px 20px;
+  font-size: 13.5px;
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.brow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+/* ============================================================
+   EMAIL PREVIEW
+   ============================================================ */
+.ep {
+  background: #f7f8fb;
+  border-radius: var(--r);
+  overflow: hidden;
+  color: #1a1d27;
+  font-family: var(--fb);
+}
+
+.eph {
+  background: #fff;
+  border-bottom: 1px solid #eaecf0;
+  padding: 15px 18px;
+}
+
+.epf {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 12.5px;
+}
+
+.epf:last-child { margin: 0; }
+
+.epf strong {
+  color: #aaa;
+  min-width: 52px;
+  font-weight: 500;
+}
+
+.epb {
+  padding: 18px;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: #2d3142;
+  white-space: pre-wrap;
+}
+
+/* ============================================================
+   SEND STATS
+   ============================================================ */
+.sgrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+  margin-bottom: 18px;
+}
+
+.sc {
+  background: var(--s1);
+  border: 1px solid var(--bdr);
+  border-radius: var(--r);
+  padding: 16px;
+}
+
+.sct {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.scl {
+  font-size: 11.5px;
+  color: var(--t2);
+  font-weight: 500;
+}
+
+.scico {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--rs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sv {
+  font-family: var(--fh);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.svg { color: var(--accent); }
+.svb { color: var(--purple); }
+.svr { color: var(--red); }
+
+/* ============================================================
+   PROGRESS BAR
+   ============================================================ */
+.pw { margin: 14px 0; }
+
+.pt {
+  height: 5px;
+  background: var(--s3);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.pf {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--accent));
+  border-radius: 99px;
+  transition: width 0.35s ease;
+  width: 0%;
+}
+
+.pl {
+  font-size: 11.5px;
+  color: var(--t2);
+  margin-top: 6px;
+}
+
+/* ============================================================
+   SEND LOG
+   ============================================================ */
+.logitem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: var(--rs);
+  margin-bottom: 5px;
+  background: var(--s2);
+  border: 1px solid var(--bdr);
+  animation: fadeUp 0.22s ease both;
+  font-size: 12.5px;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.ldotlog {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.lok   { background: var(--accent); }
+.lfail { background: var(--red); }
+
+.lin { flex: 1; }
+
+.lname {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.lemail {
+  font-size: 11px;
+  color: var(--t2);
+  margin-top: 1px;
+}
+
+.ltime {
+  font-size: 10.5px;
+  color: var(--t3);
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   SUCCESS BANNER
+   ============================================================ */
+.sban {
+  background: var(--adim);
+  border: 1px solid rgba(78, 255, 168, 0.2);
+  border-radius: var(--r);
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.sbig {
+  font-family: var(--fh);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.ssub {
+  font-size: 12.5px;
+  color: var(--t2);
+  margin-top: 5px;
+}
+
+/* ============================================================
+   PAGINATION
+   ============================================================ */
+.pag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 11px;
+  font-size: 12.5px;
+  color: var(--t2);
+}
+
+.pgb {
+  background: var(--s2);
+  border: 1px solid var(--bdr2);
+  padding: 4px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 11.5px;
+  font-family: var(--fb);
+  transition: border-color 0.15s;
+}
+
+.pgb:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pgb:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ============================================================
+   PANELS
+   ============================================================ */
+.panels > div { display: none; }
+.panels > div.active { display: block; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main    { margin-left: 0; }
+  .fg2     { grid-template-columns: 1fr; }
+  .sgrid   { grid-template-columns: 1fr; }
+  .stab .tl { display: none; }
+}

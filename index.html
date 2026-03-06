@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CourseMailer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       SIDEBAR
+       ============================================================ -->
+  <aside class="sidebar">
+    <div class="sb-brand">
+      <div class="sb-logo">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0a0b0f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+      </div>
+      <span class="sb-name">CourseMailer</span>
+    </div>
+
+    <nav class="sb-nav">
+      <div class="ns">Workspace</div>
+      <div class="ni active" onclick="goStep(0)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </div>
+      <div class="ni" onclick="goStep(0)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Registrants
+      </div>
+      <div class="ni" onclick="goStep(1)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Compose
+      </div>
+      <div class="ni" onclick="goStep(3)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Send Campaign
+      </div>
+
+      <div class="ns">Reports</div>
+      <div class="ni">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Activity
+      </div>
+      <div class="ni">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Send History
+      </div>
+    </nav>
+
+    <div class="sb-foot">
+      <div class="ni">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+        Settings
+      </div>
+    </div>
+  </aside>
+
+
+  <!-- ============================================================
+       MAIN
+       ============================================================ -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="tbl">
+        <span>CourseMailer</span>
+        <span class="tbsep">/</span>
+        <span class="tbpg" id="pageTitle">Upload List</span>
+      </div>
+      <div class="tbr">
+        <div class="livepill"><div class="ldot"></div>Live</div>
+        <div class="icobtn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <div class="icobtn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+
+      <!-- Step Tabs -->
+      <div class="stabs">
+        <div class="stab active" id="tab0" onclick="goStep(0)"><div class="tn">1</div><span class="tl">Upload List</span></div>
+        <div class="stab"        id="tab1" onclick="goStep(1)"><div class="tn">2</div><span class="tl">Configure Email</span></div>
+        <div class="stab"        id="tab2" onclick="goStep(2)"><div class="tn">3</div><span class="tl">Preview</span></div>
+        <div class="stab"        id="tab3" onclick="goStep(3)"><div class="tn">4</div><span class="tl">Send</span></div>
+      </div>
+
+      <div class="panels">
+
+        <!-- ── STEP 1: Upload ── -->
+        <div class="active" id="panel0">
+
+          <div class="card">
+            <div class="chd">
+              <div class="ci cib">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <div>
+                <div class="ct">Upload Registrant List</div>
+                <div class="cs">Excel or CSV file with your course registrants</div>
+              </div>
+            </div>
+            <div class="uzn" id="uploadZone">
+              <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" onchange="handleFile(event)">
+              <div class="uzico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <div class="uzt">Drop your file here or click to browse</div>
+              <div class="uzs">Supports .csv and .xlsx — columns: name, email, course, start_date, venue, fee_paid</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="chd">
+              <div class="ci cia">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <div>
+                <div class="ct">Quick Start</div>
+                <div class="cs">Load 10 sample registrants to explore the app</div>
+              </div>
+            </div>
+            <button class="btn btng" onclick="loadSample()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Load Sample Data
+            </button>
+          </div>
+
+          <div id="dataPreview" style="display:none">
+            <div class="card">
+              <div class="chd">
+                <div class="ci cig">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div>
+                  <div class="ct">Registrant List</div>
+                  <div class="cs" id="recordCount"></div>
+                </div>
+              </div>
+              <div class="tw"><table id="previewTable"><thead></thead><tbody></tbody></table></div>
+              <div class="pag" id="pagination"></div>
+            </div>
+            <div class="brow">
+              <button class="btn btnp btnlg" onclick="goStep(1)">
+                Continue to Email Setup
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- ── STEP 2: Configure ── -->
+        <div id="panel1">
+
+          <div class="card">
+            <div class="chd">
+              <div class="ci cib">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+              </div>
+              <div>
+                <div class="ct">Sender Settings</div>
+                <div class="cs">Your Gmail account details for sending</div>
+              </div>
+            </div>
+            <div class="infobanner">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span><strong>Gmail App Password required.</strong> Go to Google Account &rarr; Security &rarr; 2-Step Verification &rarr; App Passwords. Generate one for "Mail" and paste it below.</span>
+            </div>
+            <div class="fg2">
+              <div class="fg">
+                <label class="fl">Sender Name</label>
+                <input class="fi" id="senderName" type="text" placeholder="e.g. Accra Skills Institute" value="Accra Skills Institute">
+              </div>
+              <div class="fg">
+                <label class="fl">Gmail Address</label>
+                <input class="fi" id="senderEmail" type="email" placeholder="yourname@gmail.com">
+              </div>
+            </div>
+            <div class="fg2">
+              <div class="fg">
+                <label class="fl">App Password</label>
+                <input class="fi" id="smtpPass" type="password" placeholder="xxxx xxxx xxxx xxxx">
+              </div>
+              <div class="fg">
+                <label class="fl">Email Subject</label>
+                <input class="fi" id="emailSubject" value="Your {course} Course - Important Details">
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="chd">
+              <div class="ci cig">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </div>
+              <div>
+                <div class="ct">Email Template</div>
+                <div class="cs">Click a variable chip to insert it at the cursor</div>
+              </div>
+            </div>
+            <div class="chips" id="varChips"></div>
+            <div class="fg">
+              <label class="fl">Email Body</label>
+              <textarea class="fi" id="emailBody"></textarea>
+            </div>
+          </div>
+
+          <div class="brow">
+            <button class="btn btng" onclick="goStep(0)">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              Back
+            </button>
+            <button class="btn btnp btnlg" onclick="goStep(2)">
+              Preview Emails
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+
+        </div>
+
+
+        <!-- ── STEP 3: Preview ── -->
+        <div id="panel2">
+
+          <div class="card">
+            <div class="chd">
+              <div class="ci cia">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <div>
+                <div class="ct">Email Preview</div>
+                <div class="cs">See exactly what each registrant will receive</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px">
+              <label class="fl" style="margin:0; white-space:nowrap">Viewing for</label>
+              <select class="fi" id="previewSelect" onchange="renderPreview()" style="max-width:310px"></select>
+            </div>
+            <div class="ep" id="previewPane"></div>
+          </div>
+
+          <div class="brow">
+            <button class="btn btng" onclick="goStep(1)">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              Back
+            </button>
+            <button class="btn btnp btnlg" onclick="goStep(3)">
+              Looks Good — Send
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+
+        </div>
+
+
+        <!-- ── STEP 4: Send ── -->
+        <div id="panel3">
+
+          <div class="sgrid">
+            <div class="sc">
+              <div class="sct">
+                <div class="scl">Total Recipients</div>
+                <div class="scico cib"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+              </div>
+              <div class="sv svb" id="totalCount">0</div>
+            </div>
+            <div class="sc">
+              <div class="sct">
+                <div class="scl">Sent Successfully</div>
+                <div class="scico cig"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              </div>
+              <div class="sv svg" id="sentCount">0</div>
+            </div>
+            <div class="sc">
+              <div class="sct">
+                <div class="scl">Failed</div>
+                <div class="scico cir"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+              </div>
+              <div class="sv svr" id="failCount">0</div>
+            </div>
+          </div>
+
+          <div id="successBanner" class="sban" style="display:none">
+            <div class="sbig">All emails sent successfully</div>
+            <div class="ssub">Your registrants have been notified. Download the log for your records.</div>
+          </div>
+
+          <div class="card">
+            <div class="chd">
+              <div class="ci cig">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </div>
+              <div>
+                <div class="ct">Ready to Send</div>
+                <div class="cs">Real personalized emails to <strong id="sendTotal" style="color:var(--text)">0</strong> registrants via Gmail</div>
+              </div>
+            </div>
+            <div class="pw" id="progressWrap" style="display:none">
+              <div class="pt"><div class="pf" id="progFill"></div></div>
+              <div class="pl" id="progLbl">Sending...</div>
+            </div>
+            <div class="brow">
+              <button class="btn btng" onclick="goStep(2)">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                Back
+              </button>
+              <button class="btn btnp btnlg" id="sendBtn" onclick="startSending()">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Send All Emails
+              </button>
+              <button class="btn btng" id="cancelBtn" onclick="cancelSend()" style="display:none; border-color:var(--red); color:var(--red)">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                Cancel
+              </button>
+            </div>
+          </div>
+
+          <div class="card" id="logCard" style="display:none">
+            <div class="chd">
+              <div class="ci cib">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              </div>
+              <div class="ct">Send Log</div>
+            </div>
+            <div id="sendLog"></div>
+          </div>
+
+          <div class="card">
+            <div class="chd">
+              <div class="ci cia">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </div>
+              <div>
+                <div class="ct">Download Log</div>
+                <div class="cs">Save a full record of this send campaign</div>
+              </div>
+            </div>
+            <button class="btn btng" id="downloadLogBtn" onclick="downloadLog()" disabled>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download CSV Log
+            </button>
+          </div>
+
+        </div>
+        <!-- end panels -->
+      </div>
+    </div>
+    <!-- end content -->
+  </div>
+  <!-- end main -->
+
+  <!-- External Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+  <!-- App Logic -->
+  <script src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "coursemail",
+  "version": "1.0.0",
+  "description": "Automated email system for short course registrants",
+  "dependencies": {
+    "nodemailer": "^6.9.9"
+  }
+}
